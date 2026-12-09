@@ -25,14 +25,17 @@ export const corsOptions = {
 };
 
 export function validateEnvironment() {
-  const required = [
-    "DB_HOST",
-    "DB_PORT",
-    "DB_USER",
-    "DB_PASSWORD",
-    "DB_NAME",
-    "REDIS_URL",
-  ];
+  const required = ["REDIS_URL"];
+
+  if (!process.env.DATABASE_URL) {
+    required.push(
+      "DB_HOST",
+      "DB_PORT",
+      "DB_USER",
+      "DB_PASSWORD",
+      "DB_NAME"
+    );
+  }
 
   for (const key of required) {
     if (!process.env[key]?.trim()) {
@@ -42,7 +45,11 @@ export function validateEnvironment() {
     }
   }
 
-  for (const key of ["DB_PORT", "PORT"]) {
+  const portKeys = process.env.DATABASE_URL
+    ? ["PORT"]
+    : ["DB_PORT", "PORT"];
+
+  for (const key of portKeys) {
     const port = Number(
       process.env[key] || (key === "PORT" ? 3001 : "")
     );
@@ -53,6 +60,18 @@ export function validateEnvironment() {
       port > 65535
     ) {
       throw new Error(`Invalid port: ${key}`);
+    }
+  }
+
+  if (process.env.DATABASE_URL) {
+    const databaseUrl = new URL(process.env.DATABASE_URL);
+
+    if (
+      !["postgres:", "postgresql:"].includes(
+        databaseUrl.protocol
+      )
+    ) {
+      throw new Error("Invalid PostgreSQL URL");
     }
   }
 

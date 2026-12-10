@@ -1,0 +1,106 @@
+.cb-account-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #24231f66;
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    color: #24231f;
+    text-align: left
+}
+
+.cb-account-dialog {
+    position: relative;
+    background: #fffefa;
+    border: 1px solid #e5ded3;
+    border-radius: 18px;
+    padding: 28px;
+    width: min(100%, 480px);
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 18px 60px #0002
+}
+
+.cb-account-dialog h2 {
+    margin: 0 30px 16px 0;
+    font-size: 24px
+}
+
+.cb-account-dialog form,
+.cb-account-dialog label {
+    display: grid;
+    gap: 8px
+}
+
+.cb-account-dialog form {
+    margin: 14px 0;
+    gap: 12px
+}
+
+.cb-account-dialog input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d8d1c6;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+    color: #24231f;
+    font: inherit
+}
+
+.cb-account-dialog button {
+    border: 1px solid #ded8ce;
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: #f5f1eb;
+    color: #24231f;
+    cursor: pointer;
+    font: inherit
+}
+
+.cb-account-dialog button:disabled {
+    opacity: .5;
+    cursor: wait
+}
+
+.cb-account-dialog form button:first-of-type {
+    background: #24231f;
+    color: white
+}
+
+.cb-account-close {
+    position: absolute;
+    right: 14px;
+    top: 14px
+}
+
+.cb-account-boards {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0
+}
+
+.cb-account-boards>div {
+    display: flex;
+    gap: 8px
+}
+
+.cb-account-boards>div>button:first-child {
+    flex: 1;
+    text-align: left;
+    background: #e2f0f8;
+    overflow-wrap: anywhere
+}
+
+.cb-account-dialog [role=alert] {
+    color: #a34f4f
+}
+
+.landing .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap
+}

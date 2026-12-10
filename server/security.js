@@ -21,7 +21,7 @@ export const corsOptions = {
     callback(null, isAllowedOrigin(origin));
   },
   methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 };
 
 export function validateEnvironment() {

@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import Whiteboard from "./Whiteboard";
+import Account from "./Account";
 
 function getRoomFromURL(): string | null {
   const room = new URLSearchParams(window.location.search).get("room");
@@ -123,6 +124,7 @@ function App() {
         </ul>
 
         <div className="nav-right">
+          <Account openBoard={openBoard} />
           <a className="btn" href="#workspace">
             Open workspace
           </a>

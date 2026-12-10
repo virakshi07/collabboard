@@ -1,4 +1,5 @@
 import express from "express";
+import authRouter from "./auth.js";
 import {
   corsOptions,
   isAllowedOrigin,
@@ -45,6 +46,7 @@ for (const client of [pubClient, subClient]) {
 configureHttpSecurity(app);
 
 app.use(express.json({ limit: "100kb" }));
+app.use("/api/auth", authRouter);
 
 const io = new Server(httpServer, {
   cors: corsOptions,

@@ -6,6 +6,11 @@ Built using CRDT-based synchronization, distributed communication and persistent
 
 ## Live Demo
 
+
+
+https://github.com/user-attachments/assets/ff5e6569-28ba-4f9c-a00f-d5880eede1e6
+
+
 - [Launch CollabBoard](https://collabboard-frontend-zs86.onrender.com)
 - [Backend Health Status](https://collabboard-k2jl.onrender.com/api/health)
 
